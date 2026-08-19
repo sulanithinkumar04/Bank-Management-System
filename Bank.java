@@ -39,9 +39,32 @@ class Bank {
         return summary;
     }
 
-    boolean hasMinimunBalance(double minimumBalance) {
-        boolean result = balance >= minimumBalance ? true : false;
-        return result;
+    boolean hasMinimumBalance(double minimumBalance) {
+
+        return balance >= minimumBalance;
+
+    }
+
+    boolean deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    boolean withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    double checkBalance() {
+        return balance;
 
     }
 

@@ -23,23 +23,121 @@ public class BankApplication {
 
         Bank bank = new Bank(bankName, userId, userName, accountNumber, accountType, balance);
 
-        bank.displayBankDetails();
-        bank.displayUserDetails();
-        bank.displayAccountDetails();
-        String summary = bank.accountSummary();
+        while (true) {
+            System.out.println("===========================");
+            System.out.println("   BANK APPLICATION MENU");
+            System.out.println("===========================");
+            System.out.println("1.Display Complete Details");
+            System.out.println("2.Deposit Amount");
+            System.out.println("3.Withdraw Amount");
+            System.out.println("4.Check Balance");
+            System.out.println("5.Display Account Summary");
+            System.out.println("6.Check Minimum Balance");
+            System.out.println("0.Exit");
 
-        System.out.println("\nEnter Minimum balance: ");
-        double minimumBalance = scan.nextDouble();
+            System.out.println("\nEnter Your Choice: ");
+            int choice = scan.nextInt();
 
-        boolean result = bank.hasMinimunBalance(minimumBalance);
+            switch (choice) {
+                case 1:
+                    System.out.println("===========================");
+                    System.out.println("  YOUR ACCOUNT DETAILS");
+                    System.out.println("===========================");
+                    bank.displayBankDetails();
+                    bank.displayUserDetails();
+                    bank.displayAccountDetails();
+                    System.out.println("");
+                    break;
 
-        System.out.println(summary);
+                case 2:
+                    System.out.println("Enter Deposit Amount: ");
+                    double depositAmount = scan.nextDouble();
 
-        if (result == true) {
-            System.out.println("Minimum balance is maintained.");
-        } else {
-            System.out.println("Minimum balance not maintained.");
+                    while (depositAmount <= 0) {
+
+                        System.out.println("Invalid Amount, Amount should be greater than Zero, Not " + depositAmount);
+                        System.out.println("Re-Enter Deposit Amount: ");
+                        depositAmount = scan.nextDouble();
+                    }
+                    boolean result = bank.deposit(depositAmount);
+                    if (result) {
+                        System.out.println("Deposit Successfully.");
+                        System.out.println("Your Account Balance: " + bank.checkBalance() + "\n");
+                    } else {
+                        System.out.println("Deposit Failed. Retry!\n");
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Enter Withdraw Amount: ");
+                    double withdrawAmount = scan.nextDouble();
+                    while (withdrawAmount <= 0) {
+
+                        System.out.println("Invalid Amount, Amount should be greater than Zero, Not " + withdrawAmount);
+                        System.out.println("Re-Enter Withdraw Amount: ");
+                        withdrawAmount = scan.nextDouble();
+                    }
+                    while (withdrawAmount > bank.checkBalance()) {
+
+                        System.out.println("Invalid Amount, Amount is greater than your balance: " + bank.checkBalance());
+                        System.out.println("Re-Enter Withdraw Amount: ");
+                        withdrawAmount = scan.nextDouble();
+                    }
+
+                    result = bank.withdraw(withdrawAmount);
+                    if (result) {
+                        System.out.println("Withdraw Successfully.");
+                        System.out.println("Your Account Balance: " + bank.checkBalance() + "\n");
+                    } else {
+                        System.out.println("Withdraw Failed. Retry!\n");
+                    }
+                    break;
+
+                case 4:
+                    balance = bank.checkBalance();
+                    System.out.println("Your Account Balance: " + balance + "\n");
+                    break;
+
+                case 5:
+                    System.out.println("===========================");
+                    System.out.println("   YOUR ACCOUNT SUMMARY");
+                    System.out.println("===========================");
+                    String summary = bank.accountSummary();
+                    System.out.println(summary + "\n");
+                    break;
+
+                case 6:
+                    System.out.println("Enter Minimum balance: ");
+                    double minimumBalance = scan.nextDouble();
+
+                    while (minimumBalance <= 0) {
+
+                        System.out.println("Invalid Amount, Amount should be greater than Zero, Not " + minimumBalance);
+                        System.out.println("Re-Enter Minimum balance: ");
+                        minimumBalance = scan.nextDouble();
+                    }
+
+                    result = bank.hasMinimumBalance(minimumBalance);
+
+                    if (result == true) {
+                        System.out.println("Minimum balance is maintained.\n");
+                    } else {
+                        System.out.println("Minimum balance not maintained.\n");
+                    }
+                    break;
+
+                case 0:
+                    System.out.println("Thank you for using Bank Application!");
+                    return;
+
+                default:
+
+                    System.out.println("Invalid Choice. Please enter a value between 0 to 6\n");
+                    break;
+
+            }
+
         }
-        scan.close();
+
     }
 }
