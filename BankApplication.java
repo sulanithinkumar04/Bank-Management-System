@@ -165,6 +165,7 @@ public class BankApplication {
 
                 case 0:
                     System.out.println("Thank you for using Bank Application!");
+                    scan.close();
                     return;
 
                 default:
