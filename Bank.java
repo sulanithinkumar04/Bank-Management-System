@@ -68,4 +68,19 @@ class Bank {
 
     }
 
+    boolean matchesAccountNumber(long searchAccountNumber) {
+        if (searchAccountNumber == this.accountNumber) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    void displayCompleteDetails() {
+
+        displayBankDetails();
+        displayUserDetails();
+        displayAccountDetails();
+    }
+
 }
